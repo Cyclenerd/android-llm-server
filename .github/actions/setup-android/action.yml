@@ -9,7 +9,7 @@ inputs:
   java-version:
     description: "Java version used to run the Gradle daemon"
     required: false
-    default: "21"
+    default: "25"
   java-distribution:
     description: "Java distribution (Temurin / Zulu / Microsoft / Liberica)"
     required: false
@@ -19,10 +19,10 @@ runs:
   using: "composite"
   steps:
     # -------------------------------------------------------------------
-    # JDK — Gradle 9.5 daemon needs JDK 21
+    # JDK — Gradle 9.9 daemon & LiteRT-LM 0.20+ unit tests require JDK 25
     # -------------------------------------------------------------------
     - name: Set up JDK ${{ inputs.java-version }}
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         distribution: ${{ inputs.java-distribution }}
         java-version: ${{ inputs.java-version }}
@@ -30,7 +30,7 @@ runs:
     # -------------------------------------------------------------------
     # Android SDK — install command-line tools, accept licences and
     # pre-fetch the platform / build-tools the project needs (compileSdk
-    # 37, build-tools 36.x). Pre-fetching makes the actual Gradle build
+    # 37.2, build-tools 37.0.0). Pre-fetching makes the actual Gradle build
     # ~30-60 s faster on cold caches.
     # -------------------------------------------------------------------
     - name: Set up Android SDK
@@ -39,8 +39,8 @@ runs:
         log-accepted-android-sdk-licenses: false
         packages: >-
           platform-tools
-          platforms;android-37.0
-          build-tools;36.1.0
+          platforms;android-37.2
+          build-tools;37.0.0
 
     # -------------------------------------------------------------------
     # Gradle wrapper validation — defends against attackers slipping a

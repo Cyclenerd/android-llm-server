@@ -201,11 +201,19 @@ class LlmServerService : Service() {
                 // LlmEngine wraps OutOfMemoryError in an IllegalStateException,
                 // so check the cause chain too.
                 if (t is OutOfMemoryError || t.cause is OutOfMemoryError) {
-                    runCatching { engine.shutdown() }
+                    try {
+                        engine.shutdown()
+                    } catch (shutdownError: Throwable) {
+                        Logger.w(TAG, "Error shutting down failed engine: ${shutdownError.message}")
+                    }
                     throw IllegalStateException("Out of memory: model too large for device", t)
                 }
                 lastError = t
-                runCatching { engine.shutdown() }
+                try {
+                    engine.shutdown()
+                } catch (shutdownError: Throwable) {
+                    Logger.w(TAG, "Error shutting down failed engine: ${shutdownError.message}")
+                }
                 val isLast = index == candidates.lastIndex
                 if (isLast) {
                     Logger.e(TAG, "Backend $backendName failed and no fallback remains", t)

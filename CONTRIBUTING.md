@@ -101,15 +101,15 @@ You need:
 
 | Tool                  | Version            | Notes                                                   |
 | :-------------------- | :----------------- | :------------------------------------------------------ |
-| **JDK**               | 21 (Temurin)       | Required by the Gradle 9.5 daemon.                      |
-| **Android Studio**    | Ladybug or newer   | Optional but strongly recommended.                      |
-| **Android SDK**       | API 36 + 37        | `compileSdk = 37`, `minSdk = 36`, `targetSdk = 37`.     |
-| **Build Tools**       | 36.0.0             | Installed by Android Studio's SDK Manager.              |
+| **JDK**               | 25 (Temurin)       | Required by the Gradle 9.9 daemon & LiteRT-LM tests.    |
+| **Android Studio**    | Panda 3 or newer   | Optional but strongly recommended.                      |
+| **Android SDK**       | API 36 + 37.2      | `compileSdk = 37.2`, `minSdk = 36`, `targetSdk = 37`.   |
+| **Build Tools**       | 37.0.0             | Installed by Android Studio's SDK Manager.              |
 | **Git**               | 2.x                | —                                                       |
 | **Physical device**   | Android 16 (API 36)+, arm64-v8a, modern GPU | Emulators cannot run LiteRT inference. |
 | **macOS / Linux / Windows** | — | All three work; macOS/Linux are the primary dev hosts. |
 
-The Gradle wrapper (`./gradlew`) pins Gradle 9.5.0 — **do not install
+The Gradle wrapper (`./gradlew`) pins Gradle 9.9.3 — **do not install
 Gradle globally**, always use the wrapper.
 
 ---
